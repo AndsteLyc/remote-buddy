@@ -660,6 +660,13 @@ extension ApplicationIntegrationTests {
             click: { _, _ in Issue.record("Ambiguous composers must not click"); return true }))
     }
 
+    @Test func deepSeekHarnessChineseComposerLabelIsRecognized() {
+        let field = candidate(title: "发消息或创建任务, / 调用指令, @ 文件或对话")
+        #expect(KeyboardInjector.integratedComposerScore(field, integration: .deepSeek, windowFrame: window) == 400)
+        #expect(KeyboardInjector.isVerifiedIntegratedComposer(field, integration: .deepSeek))
+        #expect(KeyboardInjector.integratedComposerScore(field, integration: .claude, windowFrame: window) == nil)
+    }
+
     @Test(arguments: [ApplicationIntegration.claude, .deepSeek, .workBuddy, .hermes])
     func newDesktopComposerClicksRequireHitTestAndConfirmedFocus(app: ApplicationIntegration) {
         let field: KeyboardInjector.AccessibilityTextCandidate = switch app {

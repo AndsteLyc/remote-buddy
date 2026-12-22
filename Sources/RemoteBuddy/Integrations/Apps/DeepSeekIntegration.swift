@@ -8,7 +8,7 @@ enum DeepSeekIntegration {
         title: "DeepSeek Harness",
         detailKey: "application_integration.deepSeek.detail",
         focus: ComposerFocusProfile(
-            verifiedTextAreaLabelPrefixes: ["message or run a task"],
+            verifiedTextAreaLabelPrefixes: ["message or run a task", "发消息或创建任务"],
             verifiedOnly: true
         )
     )
