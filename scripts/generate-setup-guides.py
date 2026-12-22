@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +15,11 @@ def release(downloads, filename, packages):
     tag = manifest["tag"]
     if not re.fullmatch(r"v\d+-\d+-\d+\.\d+", tag):
         raise ValueError(f"Unexpected release tag in {filename}")
-    date = datetime.strptime(manifest["publishedAt"], "%Y-%m-%dT%H:%M:%SZ").date()
+    published_at = manifest["publishedAt"]
+    parsed = datetime.fromisoformat(published_at.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError(f"Missing timezone in publishedAt for {filename}")
+    date = parsed.astimezone(timezone.utc).date()
     links = []
     for arch, pattern in packages.items():
         name = manifest["packages"][arch]["name"]

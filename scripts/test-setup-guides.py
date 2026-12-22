@@ -66,6 +66,26 @@ class SetupGuidesTests(unittest.TestCase):
             self.assertIn(f"```text\n{prompt}\n```", readme)
             self.assertIn(f'href="AI-GUIDE{suffix}.md" download', home)
 
+    def test_guides_accept_iso_timestamps_with_fractional_seconds_and_offsets(self):
+        latest_path = self.downloads / "latest.json"
+        latest = json.loads(latest_path.read_text())
+        latest["publishedAt"] = "2026-11-21T01:02:03.123Z"
+        latest_path.write_text(json.dumps(latest))
+
+        windows = json.loads(self.windows.read_text())
+        windows["publishedAt"] = "2026-11-25T23:59:59+00:00"
+        self.windows.write_text(json.dumps(windows))
+
+        generate(self.pages)
+        guide = (self.pages / "AI-GUIDE.md").read_text()
+        self.assertIn("v26-11-20.301 (2026-11-21 UTC)", guide)
+        self.assertIn("v26-11-23.17 (2026-11-25 UTC)", guide)
+
+        windows["publishedAt"] = "2026-11-25T23:59:59"
+        self.windows.write_text(json.dumps(windows))
+        with self.assertRaises(ValueError):
+            generate(self.pages)
+
 
 if __name__ == "__main__":
     unittest.main()
