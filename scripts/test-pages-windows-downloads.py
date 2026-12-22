@@ -29,6 +29,7 @@ class WindowsDownloadsTests(unittest.TestCase):
         self.digest = "sha256:" + hashlib.sha256(self.payload).hexdigest()
         self.release = {
             "tagName": self.tag,
+            "publishedAt": "2026-11-24T14:00:00Z",
             "assets": [
                 {"name": "checksums.txt", "size": 120},
                 {
@@ -129,7 +130,7 @@ class WindowsDownloadsTests(unittest.TestCase):
         with mock.patch.object(win, "download_url_to_file", side_effect=download), \
              mock.patch.object(win, "fetch_release_metadata", return_value=self.release) as metadata:
             restored, _ = win.stage_from_live_mirror("https://example.invalid", self.root)
-            self.assertEqual(restored, manifest)
+            self.assertEqual(restored, {**manifest, "publishedAt": self.release["publishedAt"]})
             metadata.assert_called_once_with(win.DEFAULT_WINDOWS_REPO, self.tag)
             payload = bytes(len(self.payload))
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):

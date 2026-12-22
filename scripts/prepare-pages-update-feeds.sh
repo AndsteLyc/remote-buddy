@@ -4,7 +4,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/candidate"
-gh release view --json tagName,assets > "$work/release.json"
+gh release view --json tagName,assets,publishedAt > "$work/release.json"
 tag="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["tagName"])' "$work/release.json")"
 uninstaller_asset="$(python3 -c '
 import json, sys

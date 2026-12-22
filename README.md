@@ -8,6 +8,20 @@ Remote Buddy（遥控搭子）把遥控器变成电脑上的语音输入按钮�
 
 本仓库为原生 **macOS 14 及以上版本**（支持 Apple Silicon 和 Intel Mac）。Windows 10/11 请移步同源开源项目 [Remote Buddy for Windows](https://github.com/zfdang/remote-buddy-windows)（基于 .NET 10 LTS C# / WPF + VB-CABLE 构建，完整支持 ATVV 协议与 G9N9N / 小米遥控器等设备按键映射）。
 
+## 让 AI 一步步带你安装
+
+[官网一键复制](https://remote.zfdang.com/#setup)或复制下面的消息，发给你常用的 AI 助手。若助手无法打开链接，请[下载官方指南](https://remote.zfdang.com/AI-GUIDE.md)并发给它。
+
+```text
+请帮我配置遥控搭子（Remote Buddy）。先完整阅读官方指南
+https://remote.zfdang.com/AI-GUIDE.md
+若打不开，请我提供文件，不要猜测。
+
+先报出指南中的 macOS 和 Windows 版本号，确认我的系统、芯片和遥控器型号，再按需指导安装、配对、语音测试或配键。每次只给一个可验证的步骤，等我反馈。
+
+权限和管理员确认由我操作。不要收集或上传按键记录、语音、日志、完整配置或个人路径。
+```
+
 仓库附带 [Remote Buddy Agent Skill](skills/remote-buddy/)，可辅助完成安装、权限配置与按键映射：
 
 ```bash

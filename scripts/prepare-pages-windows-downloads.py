@@ -136,7 +136,7 @@ def fetch_release_metadata(repo: str, tag: str = "") -> dict:
         raise ValueError("Unexpected Windows release tag")
     try:
         proc = subprocess.run(
-            ["gh", "release", "view", *([tag] if tag else []), "--repo", repo, "--json", "tagName,assets"],
+            ["gh", "release", "view", *([tag] if tag else []), "--repo", repo, "--json", "tagName,assets,publishedAt"],
             capture_output=True,
             text=True,
             check=True,
@@ -177,6 +177,7 @@ def fetch_release_metadata(repo: str, tag: str = "") -> dict:
 
         return {
             "tagName": raw.get("tag_name") or raw.get("tagName"),
+            "publishedAt": raw.get("published_at"),
             "assets": normalized_assets,
         }
 
@@ -276,7 +277,8 @@ def stage_from_live_mirror(
         if size <= 0 or size > MAX_WINDOWS_PACKAGE_BYTES:
             raise ValueError(f"Live manifest Windows asset size {size} exceeds 100 MB limit")
 
-    trusted_tag, trusted_asset = select_windows_asset(fetch_release_metadata(repo, tag))
+    release = fetch_release_metadata(repo, tag)
+    trusted_tag, trusted_asset = select_windows_asset(release)
     if trusted_tag != tag or trusted_asset["name"] != name:
         raise ValueError("Live mirror does not match the published Windows release")
     if pkg.get("digest") and pkg["digest"] != trusted_asset.get("digest"):
@@ -285,6 +287,7 @@ def stage_from_live_mirror(
     download_url_to_file(f"{base}/{name}", zip_path, max_bytes=MAX_WINDOWS_PACKAGE_BYTES)
     actual_size = verify_downloaded_asset(zip_path, trusted_asset)
     normalized = build_manifest(tag, name, actual_size, trusted_asset["digest"], repo=repo)
+    normalized["publishedAt"] = release.get("publishedAt")
     return normalized, zip_path
 
 
@@ -324,6 +327,7 @@ def prepare_windows_downloads(
             zip_path = download_release_asset(repo, tag, asset, work / "github")
             actual_size = verify_downloaded_asset(zip_path, asset)
             manifest = build_manifest(tag, asset["name"], actual_size, asset["digest"], repo=repo)
+            manifest["publishedAt"] = release.get("publishedAt")
             publish_to_pages(pages_dir, manifest, zip_path)
             print(
                 f"Mirrored Windows release {tag} ({asset['name']}, {actual_size} bytes) into {pages_dir / 'downloads'}."

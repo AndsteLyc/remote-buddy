@@ -32,11 +32,7 @@ description: 帮助用户完成 Remote Buddy（遥控搭子）在 macOS 与 Wind
 ## 标准工作流
 
 ### 场景 A：全新安装与初始化
-1. 按操作系统读取 `references/macos-setup.md` 或 `references/windows-setup.md`。
-2. 检测芯片/系统架构与依赖（macOS：Apple Silicon vs Intel；Windows：下载解压自包含绿色 zip，在应用内安装 VB-CABLE 并重启），引导下载并安装对应版本。
-3. 校验安装结果与虚拟麦克风设备（macOS：`Remote Buddy Mic`；Windows：`VB-CABLE`）。
-4. 引导完成系统权限授予与遥控器蓝牙配对。
-5. 协助配置语音输入工具（推荐优先选「自动检测/自动选择」，无自动选项时选虚拟麦克风）并完成试说测试。
+按用户语言使用 [中文分步指南](references/guided-setup.md) 或 [English setup guide](references/guided-setup.en.md)，每次给一个可验证的步骤。官网部署时会将这两份指南与各平台的发布版本、日期、安装包链接合并为 [中文](https://remote.zfdang.com/AI-GUIDE.md) 和 [英文](https://remote.zfdang.com/AI-GUIDE.en.md) 版本。优先核对对应平台的官网版本，无法读取时请用户提供指南或从官方下载页确认。详细系统检查见上表的平台文档。
 
 ### 场景 B：权限配置与环境排障
 1. 按操作系统读取对应 setup 文档中的权限检查清单。

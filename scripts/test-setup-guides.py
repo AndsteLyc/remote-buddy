@@ -1,0 +1,71 @@
+import json
+from pathlib import Path
+import re
+import runpy
+import tempfile
+import unittest
+
+SCRIPTS = Path(__file__).resolve().parent
+ROOT = SCRIPTS.parent
+generate = runpy.run_path(str(SCRIPTS / "generate-setup-guides.py"))["generate"]
+mac_manifest = runpy.run_path(str(SCRIPTS / "verify-pages-update-feeds.py"))["write_latest_manifest"]
+
+
+class SetupGuidesTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.pages = Path(temp.name)
+        self.downloads = self.pages / "downloads"
+        mac_manifest(self.pages, {
+            "tagName": "v26-11-20.301",
+            "publishedAt": "2026-11-21T01:00:00Z",
+            "assets": [{"name": "Remote_Buddy_Uninstaller_v26-11-20.301_macOS_universal.pkg"}],
+        })
+        self.windows = self.downloads / "windows-latest.json"
+        self.windows.write_text(json.dumps({
+            "tag": "v26-11-23.17",
+            "publishedAt": "2026-11-25T15:12:19Z",
+            "packages": {"x64": {"name": "Remote_Buddy_Windows_v26-11-23.17_x64.zip"}},
+        }))
+        for path in (self.windows, self.downloads / "latest.json"):
+            for package in json.loads(path.read_text())["packages"].values():
+                (self.downloads / package["name"]).touch()
+
+    def test_guides_use_staged_downloads_and_localized_skill(self):
+        generate(self.pages)
+        for suffix in ("", ".en"):
+            guide = (self.pages / f"AI-GUIDE{suffix}.md").read_text()
+            self.assertIn("v26-11-20.301 (2026-11-21 UTC)", guide)
+            self.assertIn("v26-11-23.17 (2026-11-25 UTC)", guide)
+            self.assertNotIn("Uninstaller", guide)
+            links = re.findall(r"https://remote\.zfdang\.com/downloads/([^/)]+\.(?:pkg|zip))\)", guide)
+            self.assertEqual(len(set(links)), 3)
+            self.assertTrue(all((self.downloads / name).is_file() for name in links))
+            body = ROOT / f"skills/remote-buddy/references/guided-setup{suffix}.md"
+            self.assertTrue(guide.endswith(body.read_text()))
+            self.assertIn(f"downloads/index{suffix}.html", guide)
+
+    def test_missing_or_wrong_version_installer_blocks_generation(self):
+        name = self.downloads / "Remote_Buddy_Windows_v26-11-23.17_x64.zip"
+        name.unlink()
+        with self.assertRaises(ValueError):
+            generate(self.pages)
+        name.touch()
+        self.windows.write_text(self.windows.read_text().replace(".17", ".18", 1))
+        with self.assertRaises(ValueError):
+            generate(self.pages)
+        self.assertFalse((self.pages / "AI-GUIDE.md").exists())
+
+    def test_readme_and_site_share_the_same_prompt(self):
+        for suffix in ("", ".en"):
+            home = (ROOT / f"pages/index{suffix}.html").read_text()
+            readme = (ROOT / f"README{suffix}.md").read_text()
+            prompt = re.search(r'<textarea id="setup-prompt"[^>]*>(.*?)</textarea>', home, re.S)[1]
+            self.assertIn(f"https://remote.zfdang.com/AI-GUIDE{suffix}.md", prompt)
+            self.assertIn(f"```text\n{prompt}\n```", readme)
+            self.assertIn(f'href="AI-GUIDE{suffix}.md" download', home)
+
+
+if __name__ == "__main__":
+    unittest.main()

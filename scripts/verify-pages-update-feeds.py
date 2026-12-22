@@ -47,6 +47,8 @@ def write_latest_manifest(directory, release):
         'releasesUrl': f'https://github.com/zfdang/remote-buddy/releases/tag/{tag}',
         'packages': packages,
     }
+    if release.get('publishedAt'):
+        manifest['publishedAt'] = release['publishedAt']
     manifest_path = downloads_dir / 'latest.json'
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     return manifest_path

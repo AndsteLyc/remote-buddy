@@ -7,6 +7,8 @@ on:
     branches: ["main"]
     paths:
       - "pages/**"
+      - "skills/remote-buddy/**"
+      - "scripts/generate-setup-guides.py"
       - "scripts/prepare-pages-windows-downloads.py"
       - ".github/workflows/static.yml"
 
@@ -55,6 +57,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: python3 scripts/prepare-pages-windows-downloads.py --strict
+      - name: Generate bilingual setup guides from the staged downloads
+        run: python3 scripts/generate-setup-guides.py
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload artifact

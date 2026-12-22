@@ -151,6 +151,7 @@ jobs:
               "scripts/test-appcast.py",
               "scripts/test-pages-update-feeds.py",
               "scripts/test-pages-windows-downloads.py",
+              "scripts/test-setup-guides.py",
               "scripts/test-update-signature.py",
               "scripts/test-release-signing.py",
               "scripts/test-sign-bundle.py",
