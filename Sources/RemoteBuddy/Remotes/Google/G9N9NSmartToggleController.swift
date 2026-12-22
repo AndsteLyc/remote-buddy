@@ -7,6 +7,8 @@ final class G9N9NSmartToggleController {
     var reopenDelayTimer: ScheduledOperation?
     var reopenTimer: ScheduledOperation?
     var deadlineTimer: ScheduledOperation?
+    var voiceActivationTimer: ScheduledOperation?
+    var voiceActivationGeneration: UInt64 = 0
     var silenceNoticeTimer: DispatchSourceTimer?
     var suppressNextTapStopOnClose = false
 
@@ -28,6 +30,9 @@ final class G9N9NSmartToggleController {
         cancelSegmentTimers()
         deadlineTimer?.cancel()
         deadlineTimer = nil
+        voiceActivationTimer?.cancel()
+        voiceActivationTimer = nil
+        voiceActivationGeneration &+= 1
         silenceNoticeTimer?.cancel()
         silenceNoticeTimer = nil
     }

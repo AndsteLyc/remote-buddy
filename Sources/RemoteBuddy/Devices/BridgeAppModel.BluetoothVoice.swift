@@ -170,22 +170,39 @@ extension BridgeAppModel {
         } else {
             pendingStartAudio = []
         }
+        let voiceButtonMode = settings.voiceButtonMode(for: profileID)
+        let isMicToggleHoldVoiceMode = voiceButtonMode == .micToggleHoldVoice
         let isSmartToggleEligible = !isSmartToggleContinuation &&
             !longRecordingRequested &&
             bridge.lastVoiceStartIsPhysicalPress &&
             bridge.identifiedModel.map { RemoteCatalog.descriptor(for: $0).supportsSmartToggleVoiceButton } == true &&
-            settings.voiceButtonMode(for: profileID) == .smartToggle
+            (voiceButtonMode == .smartToggle || isMicToggleHoldVoiceMode)
         voiceSession.begin(deviceIdentifier: identifier, voiceTarget: activeTarget)
         if isSmartToggleEligible {
             let pressStartedAt = bridge.lastVoiceStartAt ?? bridge.nowUptime()
-            smartToggle.state.beginPhysicalPress(bridgeID: identifier, at: pressStartedAt)
+            smartToggle.state.beginPhysicalPress(
+                bridgeID: identifier,
+                at: pressStartedAt,
+                holdThreshold: isMicToggleHoldVoiceMode
+                    ? G9N9NSmartToggleState.micToggleHoldVoiceThreshold
+                    : G9N9NSmartToggleState.holdThreshold
+            )
             smartToggle.bridge = bridge
+            if isMicToggleHoldVoiceMode {
+                scheduleG9N9NMicToggleHoldVoiceActivation(
+                    bridge: bridge,
+                    identifier: identifier,
+                    startedAt: pressStartedAt
+                )
+            }
         }
         updateVoiceKeyState(
             streaming: true,
             forceSoftware: activeTarget.isAppNative
                 || requiresOrderedVoiceFn
                 || (bridge.identifiedModel?.isATVVRemote == true && !activeTarget.usesTapMode),
+            micOnlyActivation: isMicToggleHoldVoiceMode,
+            micOnlyBuffersCommandAudio: isMicToggleHoldVoiceMode && !isSmartToggleContinuation,
             completion: { [self] activated in
             guard activated else {
                 if smartToggle.ownerBridgeID == identifier {
@@ -245,7 +262,7 @@ extension BridgeAppModel {
                     "G9N9N SMART_TOGGLE reopened trace=\(voiceSession.activeBluetoothVoiceTraceID ?? 0)"
                 )
             } else {
-                if activeTarget.usesTapMode, voiceTapSession.isEnabled {
+                if activeTarget.usesTapMode, voiceTapSession.isEnabled, !isMicToggleHoldVoiceMode {
                     _ = voiceTapSession.startVoice(target: activeTarget)
                 }
                 beginVoiceSessionIfNeeded()
@@ -305,7 +322,15 @@ extension BridgeAppModel {
                             identifier: identifier, isPreRoll: true
                         )
                     }
-                    self.flushPendingCommandVoiceAudio(for: bridge)
+                    // In mic-toggle/hold-voice mode the audio output often becomes
+                    // ready during the long-press threshold. Keep the audio
+                    // buffered until the voice shortcut is actually submitted
+                    // instead of flushing it into a microphone nobody is
+                    // recording from yet.
+                    if !(isMicToggleHoldVoiceMode && !isSmartToggleContinuation &&
+                        self.voiceSession.commandAudio.isWaiting) {
+                        self.flushPendingCommandVoiceAudio(for: bridge)
+                    }
                     if stopRequested {
                         self.bluetoothBridgeDidStopVoice(bridge, stop: deferredStop ?? BluetoothVoiceStop(bridge))
                     } else if self.smartToggle.state.isAwaitingReopenWithPendingPreparationRelease,
@@ -606,7 +631,7 @@ extension BridgeAppModel {
         bluetoothBridgeDidStopVoice(bridge)
     }
 
-    private func flushPendingCommandVoiceAudio(for bridge: BluetoothRemoteBridge) {
+    func flushPendingCommandVoiceAudio(for bridge: BluetoothRemoteBridge) {
         let samples = voiceSession.commandAudio.drain()
         guard !samples.isEmpty, let identifier = bridge.deviceIdentifier else { return }
         AppLogger.shared.write("ATVV AUDIO flush_before_command samples=\(samples.count)")

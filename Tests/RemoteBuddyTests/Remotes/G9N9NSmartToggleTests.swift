@@ -210,13 +210,19 @@ struct G9N9NSmartToggleTests {
         #expect(reloaded.voiceButtonMode(for: googleID) == .smartToggle)
         #expect(reloaded.remoteDeviceProfiles.first(where: { $0.id == googleID })?.voiceButtonMode == nil)
 
+        reloaded.setVoiceButtonMode(.micToggleHoldVoice, for: googleID)
+        #expect(reloaded.voiceButtonMode(for: googleID) == .micToggleHoldVoice)
+        #expect(reloaded.remoteDeviceProfiles.first(where: { $0.id == googleID })?.voiceButtonMode == .micToggleHoldVoice)
+
         let localization = LocalizationStore(settings: reloaded)
         for key in [
             "connection.g9n9n.voice_button_mode.title",
             "connection.g9n9n.voice_button_mode.hold",
             "connection.g9n9n.voice_button_mode.smart_toggle",
+            "connection.g9n9n.voice_button_mode.mic_toggle_hold_voice",
             "connection.g9n9n.voice_button_mode.hold_help",
             "connection.g9n9n.voice_button_mode.smart_toggle_help",
+            "connection.g9n9n.voice_button_mode.mic_toggle_hold_voice_help",
         ] {
             localization.select(.english)
             let en = localization.text(key)

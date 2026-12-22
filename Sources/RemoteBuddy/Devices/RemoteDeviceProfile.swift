@@ -196,6 +196,7 @@ enum RemoteHIDInputMode: String, Codable, Equatable, CaseIterable, Sendable {
 enum RemoteVoiceButtonMode: String, Codable, Equatable, CaseIterable, Sendable {
     case holdToTalk = "hold_to_talk"
     case smartToggle = "smart_toggle"
+    case micToggleHoldVoice = "mic_toggle_hold_voice"
 }
 
 struct RemoteDeviceProfile: Codable, Equatable, Identifiable {

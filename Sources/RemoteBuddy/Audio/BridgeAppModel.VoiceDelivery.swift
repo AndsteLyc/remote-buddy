@@ -154,6 +154,9 @@ extension BridgeAppModel {
     func updateVoiceKeyState(
         streaming: Bool,
         forceSoftware: Bool,
+        micOnlyActivation: Bool = false,
+        micOnlyBuffersCommandAudio: Bool = false,
+        preserveCommandAudioBuffer: Bool = false,
         keySetter: ((VoiceKeyMode, Bool) -> Bool)? = nil,
         completion: @escaping (Bool) -> Void = { _ in }
     ) -> Bool {
@@ -166,6 +169,20 @@ extension BridgeAppModel {
         }
         let activeTarget = voiceSession.activeVoiceTarget
         let isAppNative = activeTarget?.isAppNative == true
+        // A short press in mic-toggle mode keeps the remote microphone audio path
+        // alive without invoking the configured voice input tool.
+        if streaming && micOnlyActivation {
+            beginVoiceSessionIfNeeded()
+            completion(true)
+            // The startup completion flushes an already-started command buffer.
+            // Begin ours after it returns so audio spoken during the long-press
+            // threshold is retained until the voice tool is actually started.
+            if micOnlyBuffersCommandAudio {
+                voiceSession.commandAudio.begin(maximumSampleCount:
+                    settings.hasAnyEnabledApplicationIntegration ? VoicePlaybackQueueCapacity.maximumPreRollSamples : nil)
+            }
+            return true
+        }
         if !streaming {
             voiceSession.pendingKeyRelease = nil
             applicationIntegrationController.cancelPending()
@@ -206,8 +223,10 @@ extension BridgeAppModel {
             voiceKeyActivationGeneration &+= 1
             let generation = voiceKeyActivationGeneration
             pendingVoiceKeyActivationCompletion = completion
-            voiceSession.commandAudio.begin(maximumSampleCount:
-                settings.hasAnyEnabledApplicationIntegration ? VoicePlaybackQueueCapacity.maximumPreRollSamples : nil)
+            if !preserveCommandAudioBuffer || !voiceSession.commandAudio.isWaiting {
+                voiceSession.commandAudio.begin(maximumSampleCount:
+                    settings.hasAnyEnabledApplicationIntegration ? VoicePlaybackQueueCapacity.maximumPreRollSamples : nil)
+            }
             var immediateResult: Bool?
             let initialIntegrationTarget = activeTarget?.pinnedApplicationTarget
                 ?? applicationIntegrationController.currentVoiceInputTarget()

@@ -8,6 +8,10 @@ import Foundation
 /// - Long press (`>= holdThreshold`) behaves as standard hold-to-talk and stops on release.
 struct G9N9NSmartToggleState: Equatable {
     static let holdThreshold: TimeInterval = 0.7
+    /// Mic-toggle/hold-voice mode buffers audio from the initial press, so it
+    /// can enter voice input sooner without clipping the start of speech.
+    static let micToggleHoldVoiceThreshold: TimeInterval = 0.4
+    private(set) var activeHoldThreshold: TimeInterval = G9N9NSmartToggleState.holdThreshold
     // Observed 0x011B compatible firmwares withhold audio on a quick tap and emit
     // ATVV STREAM STOP around 1.28s–1.30s; match 1.0s...1.5s with zero decoded audio.
     static let delayedZeroAudioShortTapRange: ClosedRange<TimeInterval> = 1.0...1.5
@@ -68,9 +72,14 @@ struct G9N9NSmartToggleState: Equatable {
         return false
     }
 
-    mutating func beginPhysicalPress(bridgeID: UUID, at uptime: TimeInterval) {
+    mutating func beginPhysicalPress(
+        bridgeID: UUID,
+        at uptime: TimeInterval,
+        holdThreshold: TimeInterval = G9N9NSmartToggleState.holdThreshold
+    ) {
         sessionGeneration &+= 1
         generation &+= 1
+        activeHoldThreshold = holdThreshold
         phase = .physicalPressed(bridgeID: bridgeID, startedAt: uptime, physicalReleasedAt: nil)
     }
 
@@ -81,7 +90,7 @@ struct G9N9NSmartToggleState: Equatable {
         allowsDelayedZeroAudioShortTap: Bool
     ) -> Bool {
         let elapsed = releaseTime - startedAt
-        if elapsed < Self.holdThreshold {
+        if elapsed < activeHoldThreshold {
             return true
         }
         guard allowsDelayedZeroAudioShortTap, !hasReceivedAudio else { return false }
@@ -209,6 +218,7 @@ struct G9N9NSmartToggleState: Equatable {
     mutating func reset() {
         sessionGeneration &+= 1
         generation &+= 1
+        activeHoldThreshold = Self.holdThreshold
         phase = .idle
     }
 }

@@ -85,7 +85,7 @@ enum GoogleRemoteShared {
                 detailArguments: [minuteText]
             ),
         ]
-        if voiceMode == .smartToggle {
+        if voiceMode == .smartToggle || voiceMode == .micToggleHoldVoice {
             items.append(
                 ConnectionDeviceUsageItem(
                     symbol: "hand.raised.fill",

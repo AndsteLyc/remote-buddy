@@ -268,11 +268,7 @@ extension SettingsView {
                             settings.setVoiceButtonMode(selectedMode, for: profile.id)
                         }
                     }
-                    Text(localization.text(
-                        voiceMode == .smartToggle
-                            ? "connection.g9n9n.voice_button_mode.smart_toggle_help"
-                            : "connection.g9n9n.voice_button_mode.hold_help"
-                    ))
+                    Text(localization.text(voiceModeHelpKey(for: voiceMode)))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -285,6 +281,14 @@ extension SettingsView {
         .overlay {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .stroke(Color.secondary.opacity(0.14), lineWidth: 1)
+        }
+    }
+
+    private func voiceModeHelpKey(for mode: RemoteVoiceButtonMode) -> String {
+        switch mode {
+        case .smartToggle: return "connection.g9n9n.voice_button_mode.smart_toggle_help"
+        case .holdToTalk: return "connection.g9n9n.voice_button_mode.hold_help"
+        case .micToggleHoldVoice: return "connection.g9n9n.voice_button_mode.mic_toggle_hold_voice_help"
         }
     }
 

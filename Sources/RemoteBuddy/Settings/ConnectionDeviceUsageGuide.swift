@@ -68,6 +68,11 @@ struct RemoteVoiceButtonModeSelector: View {
             titleKey: "connection.g9n9n.voice_button_mode.hold",
             symbol: "hand.point.up.left.fill"
         ),
+        Option(
+            mode: .micToggleHoldVoice,
+            titleKey: "connection.g9n9n.voice_button_mode.mic_toggle_hold_voice",
+            symbol: "mic.fill"
+        ),
     ]
 
     var body: some View {
