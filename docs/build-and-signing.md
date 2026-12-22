@@ -72,7 +72,7 @@ prompt = no
 distinguished_name = subject
 x509_extensions = extensions
 [subject]
-CN = Remote Buddy Release Signing
+CN = Andste Remote Buddy Release Signing
 [extensions]
 basicConstraints = critical, CA:FALSE
 keyUsage = critical, digitalSignature
@@ -88,7 +88,7 @@ subprocess.run([
 ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 subprocess.run([
     openssl, 'pkcs12', '-export', '-inkey', str(backup / 'private-key.pem'),
-    '-in', str(backup / 'certificate.pem'), '-name', 'Remote Buddy Release Signing',
+    '-in', str(backup / 'certificate.pem'), '-name', 'Andste Remote Buddy Release Signing',
     '-out', str(backup / 'release-signing.p12'),
     '-passin', 'file:' + str(password), '-passout', 'stdin',
 ], input=password.read_bytes(), check=True,
