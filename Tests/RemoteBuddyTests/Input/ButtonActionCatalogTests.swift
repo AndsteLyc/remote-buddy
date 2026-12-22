@@ -78,8 +78,7 @@ struct ButtonActionCatalogTests {
         #expect(ButtonAction.nextTab.detailedDisplayName(using: store) == "Next Tab (⌃Tab)")
         #expect(ButtonAction.commandMinimize.detailedDisplayName(using: store) == "Minimize Window (⌘M)")
 
-        // Non-shortcut actions should not display a shortcut badge
-        #expect(ButtonAction.scrollUp.shortcutDisplayLabel == nil)
+        // Actions without a keyboard-equivalent example should not display a shortcut badge
         #expect(ButtonAction.volumeUp.shortcutDisplayLabel == nil)
         #expect(ButtonAction.brightnessUp.shortcutDisplayLabel == nil)
         #expect(ButtonAction.openWorkBuddy.shortcutDisplayLabel == nil)

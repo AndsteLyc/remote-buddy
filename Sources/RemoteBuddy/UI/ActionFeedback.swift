@@ -726,7 +726,9 @@ extension ConfiguredButtonAction {
         switch action {
         case .appSwitcher, .directPassthrough, .repeatSingleClick,
              .arrowUp, .arrowDown, .arrowLeft, .arrowRight,
-             .scrollUp, .scrollDown,
+             .mouseMoveUp, .mouseMoveDown, .mouseMoveLeft, .mouseMoveRight,
+             .mouseLeftClick, .mouseRightClick, .mouseMiddleClick,
+             .scrollUp, .scrollDown, .scrollLeft, .scrollRight,
              .volumeUp, .volumeDown,
              .brightnessUp, .brightnessDown,
              .deleteBackward:

@@ -290,6 +290,7 @@ final class HIDRemoteMonitor {
     var usageExpiryTokens: [UInt16: UUID] = [:]
     var repeatTimers: [UInt16: HIDRemoteScheduledTask] = [:]
     var repeatTokens: [UInt16: UUID] = [:]
+    let mousePointerMovement = HIDMousePointerMovementState()
     var directPassthroughRepeatTimers: [UInt16: HIDRemoteScheduledTask] = [:]
     var directPassthroughRepeatTokens: [UInt16: UUID] = [:]
     struct CapturedApplicationScope: Equatable {
@@ -366,7 +367,8 @@ final class HIDRemoteMonitor {
         appSwitcherHardwareFlags: @escaping () -> CGEventFlags = KeyboardHardwareModifierPolicy.currentForAppSwitcher,
         appSwitcherOwnedKeyStatePoster: KeyboardInjector.AppSwitcherSession.OwnedKeyStatePoster? = nil,
         appSwitcherHUDVisible: (() -> Bool?)? = nil,
-        appSwitcherCoordinator: HIDAppSwitcherCoordinator? = nil
+        appSwitcherCoordinator: HIDAppSwitcherCoordinator? = nil,
+        mousePointerMover: ((CGPoint) -> Bool)? = nil
     ) {
         self.settings = settings
         self.enabledFamilies = enabledFamilies
@@ -391,6 +393,9 @@ final class HIDRemoteMonitor {
             self.directPassthroughKeyStatePoster = KeyboardInjector.postPassthroughKeyState
         }
         self.directPassthroughRepeatTiming = directPassthroughRepeatTiming
+        self.mousePointerMovement.mover = mousePointerMover ?? { delta in
+            MousePointerInjector.postMove(delta: delta)
+        }
         if let appSwitcherCoordinator {
             self.appSwitcherCoordinator = appSwitcherCoordinator
         } else {

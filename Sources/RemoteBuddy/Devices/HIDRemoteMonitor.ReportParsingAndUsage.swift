@@ -553,6 +553,9 @@ extension HIDRemoteMonitor {
                 )
                 continue
             }
+            if handleMousePointerDirectionPress(for: button, action: action, applicationScope: applicationScope) {
+                continue
+            }
             if recognizesDoubleClick || recognizesLongPress || gestureRecognizer.isTracking(button) {
                 let commands = gestureRecognizer.press(
                     button,

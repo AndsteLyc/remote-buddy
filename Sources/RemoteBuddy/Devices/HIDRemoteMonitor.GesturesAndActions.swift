@@ -14,6 +14,7 @@ extension HIDRemoteMonitor {
         guard !activeUsages.contains(button.hidUsage),
               !gestureRecognizer.isTracking(button),
               repeatTimers[button.hidUsage] == nil,
+              mousePointerMovement.sources[button.hidUsage] == nil,
               directPassthroughRepeatTimers[button.hidUsage] == nil
         else { return }
         capturedApplicationScopes.removeValue(forKey: button)
@@ -215,6 +216,7 @@ extension HIDRemoteMonitor {
     func cancelRepeat(for usage: UInt16) {
         repeatTokens.removeValue(forKey: usage)
         repeatTimers.removeValue(forKey: usage)?.cancel()
+        cancelMousePointerMovement(for: usage)
         if let button = RemoteButton.usageMap[usage] {
             clearCapturedApplicationScopeIfIdle(for: button)
         }
@@ -326,12 +328,7 @@ extension HIDRemoteMonitor {
                 diagnosticLogger(
                     "HID GESTURE button=\(button.rawValue) trigger=\(trigger.rawValue) path=recognizer"
                 )
-                let captured = capturedOrCurrentApplicationScope(for: button)
-                guard performConfiguredAction(
-                    for: button,
-                    trigger: trigger,
-                    applicationScope: .fixed(captured.bundleIdentifier)
-                ) else { return false }
+                guard performGestureAction(for: button, trigger: trigger) else { return false }
             }
         }
         return true
@@ -459,7 +456,8 @@ extension HIDRemoteMonitor {
     func performConfiguredAction(
         for button: RemoteButton,
         trigger: ButtonTrigger,
-        applicationScope: ApplicationOverrideScope? = nil
+        applicationScope: ApplicationOverrideScope? = nil,
+        deliverAction: Bool = true
     ) -> Bool {
         guard runtimePermissionsAreValid() else {
             releaseForRevokedPermissions()
@@ -504,6 +502,12 @@ extension HIDRemoteMonitor {
         }
         if configured.action.isAppInternal {
             onInternalAction?(profileID, configured.action)
+            AppLogger.shared.write(
+                "HID BUTTON button=\(button.rawValue) trigger=\(trigger.rawValue) action=\(configured.action.rawValue)"
+            )
+            return true
+        }
+        guard deliverAction else {
             AppLogger.shared.write(
                 "HID BUTTON button=\(button.rawValue) trigger=\(trigger.rawValue) action=\(configured.action.rawValue)"
             )
@@ -559,6 +563,7 @@ extension HIDRemoteMonitor {
     }
 
     func resetGestureRecognition() {
+        cancelAllMousePointerMovements()
         doubleClickTimerTokens.removeAll()
         doubleClickTimers.values.forEach { $0.cancel() }
         doubleClickTimers.removeAll()

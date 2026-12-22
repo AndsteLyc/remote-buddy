@@ -10,7 +10,10 @@ extension ButtonAction {
              .commandDelete, .deleteBackward, .customShortcut, .textSnippet:
             return true
         case .disabled, .escape, .commandRefresh, .nextTab, .commandMinimize, .commandClose, .commandQuit,
-             .arrowUp, .arrowDown, .arrowLeft, .arrowRight, .directPassthrough, .scrollUp, .scrollDown,
+             .arrowUp, .arrowDown, .arrowLeft, .arrowRight, .directPassthrough,
+             .mouseMoveUp, .mouseMoveDown, .mouseMoveLeft, .mouseMoveRight,
+             .mouseLeftClick, .mouseRightClick, .mouseMiddleClick,
+             .scrollUp, .scrollDown, .scrollLeft, .scrollRight,
              .appSwitcher, .missionControl, .showDesktop, .notificationCenter, .spotlight,
              .spaceLeft, .spaceRight, .lockScreen, .screenshot, .contextMenu,
              .volumeUp, .volumeDown, .volumeMute, .brightnessUp, .brightnessDown,

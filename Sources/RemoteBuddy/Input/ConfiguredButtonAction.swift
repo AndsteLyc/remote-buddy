@@ -259,6 +259,7 @@ enum CustomActionURLPolicy {
 enum ButtonActionCategory: String, CaseIterable, Identifiable {
     case directPassthrough
     case basicKeys
+    case mouse
     case systemAndMedia
     case applications
     case commonPhrases
@@ -270,6 +271,7 @@ enum ButtonActionCategory: String, CaseIterable, Identifiable {
         switch self {
         case .directPassthrough: return "action.direct_passthrough"
         case .basicKeys: return "button_mapping.action_group.basic_keys"
+        case .mouse: return "button_mapping.action_group.mouse"
         case .systemAndMedia: return "button_mapping.action_group.system_and_media"
         case .applications: return "button_mapping.action_group.applications"
         case .commonPhrases: return "common_phrases.title"
@@ -309,8 +311,17 @@ enum ButtonAction: String, CaseIterable, Codable, Identifiable {
     case arrowDown
     case arrowLeft
     case arrowRight
+    case mouseMoveUp
+    case mouseMoveDown
+    case mouseMoveLeft
+    case mouseMoveRight
+    case mouseLeftClick
+    case mouseRightClick
+    case mouseMiddleClick
     case scrollUp
     case scrollDown
+    case scrollLeft
+    case scrollRight
     // System & Media: macOS desktop & system navigation
     case appSwitcher
     case missionControl
@@ -402,9 +413,18 @@ enum ButtonAction: String, CaseIterable, Codable, Identifiable {
         case .arrowDown: return localization.text("action.arrow_down")
         case .arrowLeft: return localization.text("action.arrow_left")
         case .arrowRight: return localization.text("action.arrow_right")
+        case .mouseMoveUp: return localization.text("action.mouse_move_up")
+        case .mouseMoveDown: return localization.text("action.mouse_move_down")
+        case .mouseMoveLeft: return localization.text("action.mouse_move_left")
+        case .mouseMoveRight: return localization.text("action.mouse_move_right")
+        case .mouseLeftClick: return localization.text("action.mouse_left_click")
+        case .mouseRightClick: return localization.text("action.mouse_right_click")
+        case .mouseMiddleClick: return localization.text("action.mouse_middle_click")
         case .directPassthrough: return localization.text("action.direct_passthrough")
         case .scrollUp: return localization.text("action.scroll_up")
         case .scrollDown: return localization.text("action.scroll_down")
+        case .scrollLeft: return localization.text("action.scroll_left")
+        case .scrollRight: return localization.text("action.scroll_right")
         case .appSwitcher: return localization.text("action.app_switcher")
         case .missionControl: return localization.text("action.mission_control")
         case .showDesktop: return localization.text("action.show_desktop")
@@ -485,6 +505,17 @@ enum ButtonAction: String, CaseIterable, Codable, Identifiable {
         case .arrowDown: return "↓"
         case .arrowLeft: return "←"
         case .arrowRight: return "→"
+        case .mouseMoveUp: return "↑"
+        case .mouseMoveDown: return "↓"
+        case .mouseMoveLeft: return "←"
+        case .mouseMoveRight: return "→"
+        case .mouseLeftClick: return "L"
+        case .mouseRightClick: return "R"
+        case .mouseMiddleClick: return "M"
+        case .scrollUp: return "↑"
+        case .scrollDown: return "↓"
+        case .scrollLeft: return "←"
+        case .scrollRight: return "→"
         case .appSwitcher: return "⌘Tab"
         case .missionControl: return "⌃↑"
         case .showDesktop: return "fn F11"
@@ -544,9 +575,12 @@ enum ButtonAction: String, CaseIterable, Codable, Identifiable {
         case .disabled, .returnKey, .shiftReturn, .commandReturn, .escape, .space, .tab,
              .deleteBackward, .commandDelete, .commandCopy, .commandPaste, .commandCut,
              .commandSelectAll, .commandUndo, .commandRedo, .commandFind, .commandSave,
-             .commandRefresh, .nextTab, .commandMinimize, .commandClose, .commandQuit, .arrowUp, .arrowDown, .arrowLeft, .arrowRight,
-             .scrollUp, .scrollDown:
+             .commandRefresh, .nextTab, .commandMinimize, .commandClose, .commandQuit, .arrowUp, .arrowDown, .arrowLeft, .arrowRight:
             return .basicKeys
+        case .mouseMoveUp, .mouseMoveDown, .mouseMoveLeft, .mouseMoveRight,
+             .mouseLeftClick, .mouseRightClick, .mouseMiddleClick,
+             .scrollUp, .scrollDown, .scrollLeft, .scrollRight:
+            return .mouse
         case .appSwitcher, .missionControl, .showDesktop, .notificationCenter, .spotlight,
              .spaceLeft, .spaceRight, .lockScreen, .screenshot, .contextMenu,
              .toggleLongRecording, .playPause, .previousCommandLeft, .nextCommandRight,

@@ -20,6 +20,9 @@ enum KeyboardInjector {
     typealias KeyStatePoster = (CGKeyCode, Bool, CGEventFlags) -> Bool
     typealias PassthroughKeyStatePoster = (CGKeyCode, Bool, CGEventFlags, Bool) -> Bool
     typealias ScrollPoster = (Int32) -> Void
+    typealias HorizontalScrollPoster = (Int32) -> Void
+    typealias MousePointerMover = (MousePointerDirection, CGFloat) -> Bool
+    typealias MouseClickPoster = (MousePointerClickButton) -> Bool
     typealias SystemKeyPoster = (Int32) -> Void
 
 
@@ -181,6 +184,13 @@ enum KeyboardInjector {
         modifierReleaseRecovery: StandaloneModifierReleaseRecovery = .shared,
         appSwitcherSession: AppSwitcherSession? = nil,
         scrollPoster: ScrollPoster = { postScrollWheel(lines: $0) },
+        horizontalScrollPoster: HorizontalScrollPoster = { postScrollWheel(lines: 0, horizontalLines: $0) },
+        mousePointerMover: @escaping MousePointerMover = { direction, stepPoints in
+            MousePointerInjector.postMove(direction: direction, stepPoints: stepPoints)
+        },
+        mouseClickPoster: @escaping MouseClickPoster = { button in
+            MousePointerInjector.click(button: button)
+        },
         systemKeyPoster: SystemKeyPoster = postSystemKey,
         shortcutEventPoster: @escaping (CGEvent) -> Bool = ShortcutEventSequence.post,
         hidShortcutSession: HIDCompatibleShortcutSession = .shared,
@@ -311,10 +321,20 @@ enum KeyboardInjector {
             keyPoster(123, [])
         case .arrowRight:
             keyPoster(124, [])
+        case .mouseMoveUp, .mouseMoveDown, .mouseMoveLeft, .mouseMoveRight:
+            guard let direction = action.mousePointerDirection else { return false }
+            return mousePointerMover(direction, MousePointerMovement.initialStepPoints)
+        case .mouseLeftClick, .mouseRightClick, .mouseMiddleClick:
+            guard let button = action.mousePointerClickButton else { return false }
+            return mouseClickPoster(button)
         case .scrollUp:
             scrollPoster(scrollLineCount)
         case .scrollDown:
             scrollPoster(-scrollLineCount)
+        case .scrollLeft:
+            horizontalScrollPoster(scrollLineCount)
+        case .scrollRight:
+            horizontalScrollPoster(-scrollLineCount)
         case .deleteBackward:
             keyPoster(51, [])
         case .missionControl:

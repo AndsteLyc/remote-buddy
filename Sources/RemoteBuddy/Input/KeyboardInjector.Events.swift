@@ -420,6 +420,7 @@ extension KeyboardInjector {
     /// conversation, so the up key shows earlier messages.
     static func postScrollWheel(
         lines: Int32,
+        horizontalLines: Int32 = 0,
         session: HIDCompatibleShortcutSession = .shared,
         hardwareFlags: () -> CGEventFlags = KeyboardHardwareModifierPolicy.currentForMappedAction,
         eventPoster: (CGEvent) -> Void = { $0.post(tap: .cghidEventTap) }
@@ -428,9 +429,9 @@ extension KeyboardInjector {
               let event = CGEvent(
                   scrollWheelEvent2Source: source,
                   units: .line,
-                  wheelCount: 1,
+                  wheelCount: horizontalLines == 0 ? 1 : 2,
                   wheel1: lines,
-                  wheel2: 0,
+                  wheel2: horizontalLines,
                   wheel3: 0
               )
         else { return }

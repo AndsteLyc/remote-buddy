@@ -678,6 +678,7 @@ struct ShortcutEditingTarget: Identifiable, Equatable {
 enum MappingActionFilter: String, CaseIterable, Identifiable {
     case directPassthrough
     case basicKeys
+    case mouse
     case systemAndMedia
     case applications
     case commonPhrases
@@ -687,15 +688,16 @@ enum MappingActionFilter: String, CaseIterable, Identifiable {
 
     static func visibleCases(for button: RemoteButton? = nil, trigger: ButtonTrigger? = nil) -> [Self] {
         if let button, button.supportsDirectPassthrough, trigger == nil || trigger == .singleClick {
-            return [.directPassthrough, .basicKeys, .systemAndMedia, .applications, .commonPhrases, .custom]
+            return [.directPassthrough, .basicKeys, .mouse, .systemAndMedia, .applications, .commonPhrases, .custom]
         }
-        return [.basicKeys, .systemAndMedia, .applications, .commonPhrases, .custom]
+        return [.basicKeys, .mouse, .systemAndMedia, .applications, .commonPhrases, .custom]
     }
 
     var localizationKey: String {
         switch self {
         case .directPassthrough: return ButtonActionCategory.directPassthrough.localizationKey
         case .basicKeys: return ButtonActionCategory.basicKeys.localizationKey
+        case .mouse: return ButtonActionCategory.mouse.localizationKey
         case .systemAndMedia: return ButtonActionCategory.systemAndMedia.localizationKey
         case .applications: return ButtonActionCategory.applications.localizationKey
         case .commonPhrases: return ButtonActionCategory.commonPhrases.localizationKey
@@ -707,6 +709,7 @@ enum MappingActionFilter: String, CaseIterable, Identifiable {
         switch self {
         case .directPassthrough: return .directPassthrough
         case .basicKeys: return .basicKeys
+        case .mouse: return .mouse
         case .systemAndMedia: return .systemAndMedia
         case .applications: return .applications
         case .commonPhrases: return .commonPhrases
@@ -718,6 +721,7 @@ enum MappingActionFilter: String, CaseIterable, Identifiable {
         switch category {
         case .directPassthrough: self = .directPassthrough
         case .basicKeys: self = .basicKeys
+        case .mouse: self = .mouse
         case .systemAndMedia: self = .systemAndMedia
         case .applications: self = .applications
         case .commonPhrases: self = .commonPhrases
