@@ -141,6 +141,13 @@
 "action.arrow_down" = "Down Arrow";
 "action.arrow_left" = "Left Arrow";
 "action.arrow_right" = "Right Arrow";
+"action.mouse_move_up" = "Move Mouse Up";
+"action.mouse_move_down" = "Move Mouse Down";
+"action.mouse_move_left" = "Move Mouse Left";
+"action.mouse_move_right" = "Move Mouse Right";
+"action.mouse_left_click" = "Mouse Left Click";
+"action.mouse_right_click" = "Mouse Right Click";
+"action.mouse_middle_click" = "Mouse Middle Click";
 "action.direct_passthrough" = "Direct Passthrough";
 "action.direct_passthrough.tag" = "Passthrough";
 "action.direct_passthrough.help" = "Emits key down on press and key up on release immediately. Ideal for holding to speed up video playback. Double-click and long-press gestures are bypassed.";
@@ -148,8 +155,10 @@
 "action.direct_passthrough.help.ok_space" = "Maps press and release directly to Space (key code %d). Ideal for holding to speed up playback or seek continuously in browsers or players. Double-click and long-press gestures are bypassed.";
 "button_mapping.direct_passthrough.active_note" = "This button is configured for Direct Passthrough. Press sends key down and release sends key up immediately. Double-click and long-press gestures are bypassed.";
 "button_mapping.direct_passthrough.active_note.with_key" = "This button is configured for Direct Passthrough (%@, key code %d). Press sends key down and release sends key up immediately. Double-click and long-press gestures are bypassed.";
-"action.scroll_up" = "Scroll Up";
-"action.scroll_down" = "Scroll Down";
+"action.scroll_up" = "Scroll Wheel Up";
+"action.scroll_down" = "Scroll Wheel Down";
+"action.scroll_left" = "Scroll Wheel Left";
+"action.scroll_right" = "Scroll Wheel Right";
 "action.delete_backspace" = "Backspace";
 "action.command_delete" = "Delete Line";
 "action.command_copy" = "Copy";
@@ -228,6 +237,7 @@
 "action.open_safari" = "Open Safari";
 "action.open_zed" = "Open Zed";
 "button_mapping.action_group.basic_keys" = "Basic Keys";
+"button_mapping.action_group.mouse" = "Mouse Controls";
 "button_mapping.action_group.system_and_media" = "System & Media";
 "button_mapping.action_group.custom" = "Custom Actions";
 "button_mapping.action_group.applications" = "Open an App";
@@ -1247,6 +1257,8 @@
 "connection.g9n9n.voice_button_mode.smart_toggle" = "Smart Toggle";
 "connection.g9n9n.voice_button_mode.hold_help" = "Hold the Google Assistant voice button to speak and release to stop.";
 "connection.g9n9n.voice_button_mode.smart_toggle_help" = "Tap and release to keep speaking hands-free, then press again to stop (~0.2s mic reopen pause after tap); holding over 0.7s stops on release. You do not need Tap Mode for this—pairing Smart Toggle with Hold mode in your voice tool avoids toggle desync.";
+"connection.g9n9n.voice_button_mode.mic_toggle_hold_voice" = "Tap Mic / Hold Voice";
+"connection.g9n9n.voice_button_mode.mic_toggle_hold_voice_help" = "Tap the voice button to turn the microphone on or off without invoking voice input. Hold it to use voice input and release to stop.";
 
 // Tencent Chatterfly hold-to-talk integration
 "onboarding.voice_tool.chatterfly.title" = "Tencent Chatterfly";

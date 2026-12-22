@@ -141,6 +141,13 @@
 "action.arrow_down" = "方向下";
 "action.arrow_left" = "方向左";
 "action.arrow_right" = "方向右";
+"action.mouse_move_up" = "鼠标向上";
+"action.mouse_move_down" = "鼠标向下";
+"action.mouse_move_left" = "鼠标向左";
+"action.mouse_move_right" = "鼠标向右";
+"action.mouse_left_click" = "鼠标左键";
+"action.mouse_right_click" = "鼠标右键";
+"action.mouse_middle_click" = "鼠标中键";
 "action.direct_passthrough" = "按键直通";
 "action.direct_passthrough.tag" = "直通";
 "action.direct_passthrough.help" = "按下时立即发送按键，松开时立即结束。适合观看视频时按住开启倍速播放，不支持双击与长按手势。";
@@ -148,8 +155,10 @@
 "action.direct_passthrough.help.ok_space" = "按下时立即映射发送空格键（Space，key code %d），松开时立即结束。适合在浏览器或播放器中按住开启倍速或持续快进，不支持双击与长按手势。";
 "button_mapping.direct_passthrough.active_note" = "当前按键已设置为「按键直通」，按下时立即发送按键、松开时立即结束，不支持双击与长按手势。";
 "button_mapping.direct_passthrough.active_note.with_key" = "当前按键已设置为「按键直通」（%@，key code %d），按下时立即发送按键、松开时立即结束，不支持双击与长按手势。";
-"action.scroll_up" = "向上滚动";
-"action.scroll_down" = "向下滚动";
+"action.scroll_up" = "鼠标滚轮向上";
+"action.scroll_down" = "鼠标滚轮向下";
+"action.scroll_left" = "鼠标滚轮向左";
+"action.scroll_right" = "鼠标滚轮向右";
 "action.delete_backspace" = "退格";
 "action.command_delete" = "删除整行";
 "action.command_copy" = "复制";
@@ -228,6 +237,7 @@
 "action.open_safari" = "打开 Safari";
 "action.open_zed" = "打开 Zed";
 "button_mapping.action_group.basic_keys" = "基础按键";
+"button_mapping.action_group.mouse" = "鼠标操作";
 "button_mapping.action_group.system_and_media" = "系统与媒体";
 "button_mapping.action_group.custom" = "自定义动作";
 "button_mapping.action_group.applications" = "打开应用";
@@ -1249,6 +1259,8 @@
 "connection.g9n9n.voice_button_mode.smart_toggle" = "智能切换";
 "connection.g9n9n.voice_button_mode.hold_help" = "按住 Google Assistant 语音键说话，松开后立即停止收音。";
 "connection.g9n9n.voice_button_mode.smart_toggle_help" = "短按并松开后保持免提收音，再按一次停止（松手瞬间约有 0.2 秒硬件重连间隔）；若按住超过 0.7 秒则松手即停。无需为此开启「点按模式」，配合输入工具的长按模式最稳定。";
+"connection.g9n9n.voice_button_mode.mic_toggle_hold_voice" = "点按麦克风 / 长按语音";
+"connection.g9n9n.voice_button_mode.mic_toggle_hold_voice_help" = "短按语音键开关麦克风，不触发语音输入法；长按语音键才调起语音输入法识别，松开结束。";
 
 // Tencent Chatterfly hold-to-talk integration
 "onboarding.voice_tool.chatterfly.title" = "腾讯 Chatterfly";
