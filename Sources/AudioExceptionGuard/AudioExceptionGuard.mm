@@ -2,7 +2,7 @@
 #import <os/log.h>
 #include <exception>
 
-static NSString *const RemoteBuddyAudioExceptionErrorDomain = @"com.zfdang.remote-buddy.audio-exception";
+static NSString *const RemoteBuddyAudioExceptionErrorDomain = @"cc.andste.remote-buddy.audio-exception";
 
 static NSError *MakeAudioExceptionError(NSInteger code, NSString *description, NSDictionary * _Nullable extraInfo) {
     NSMutableDictionary *userInfo = [NSMutableDictionary dictionaryWithObject:description forKey:NSLocalizedDescriptionKey];

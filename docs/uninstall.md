@@ -6,11 +6,11 @@
 
 默认“彻底卸载”会退出应用、注销登录项、移除 `/Applications/Remote Buddy.app` 和 `/Library/Audio/Plug-Ins/HAL/RemoteBuddyMic.driver`，并删除当前用户的设置、日志、缓存和保存的窗口状态。仅删除这些明确归属于本项目的位置：
 
-- `~/Library/Preferences/com.zfdang.remote-buddy.plist`
+- `~/Library/Preferences/cc.andste.remote-buddy.plist`
 - `~/Library/Application Support/RemoteBuddy`
 - `~/Library/Logs/RemoteBuddy`
-- `~/Library/Caches/com.zfdang.remote-buddy`
-- `~/Library/Saved Application State/com.zfdang.remote-buddy.savedState`
+- `~/Library/Caches/cc.andste.remote-buddy`
+- `~/Library/Saved Application State/cc.andste.remote-buddy.savedState`
 
 取消勾选个人数据删除选项仅删除 App 和驱动。系统目录删除需要 macOS 管理员认证；取消认证不会删除文件。驱动移除后重启 Core Audio，会短暂中断播放或录音；若无法重启，按错误提示重启 Mac。其他用户的个人数据、原 remote-mic / MiRemoteV 驱动及其他音频驱动不在卸载范围内。
 

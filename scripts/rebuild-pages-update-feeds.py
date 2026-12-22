@@ -131,7 +131,7 @@ def extract_version_from_pkg(pkg_path):
                             plist = plistlib.load(f)
                             pkg_type = plist.get("CFBundlePackageType")
                             bundle_id = plist.get("CFBundleIdentifier", "")
-                            if pkg_type == "APPL" or bundle_id == "com.zfdang.remote-buddy":
+                            if pkg_type == "APPL" or bundle_id == "cc.andste.remote-buddy":
                                 cf_ver = plist.get("CFBundleVersion")
                                 if cf_ver and str(cf_ver).isdigit():
                                     return str(cf_ver)

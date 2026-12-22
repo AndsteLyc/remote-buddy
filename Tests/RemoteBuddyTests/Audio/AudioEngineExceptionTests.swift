@@ -30,7 +30,7 @@ struct AudioEngineExceptionTests {
             Issue.record("Expected Objective-C exception error")
         } catch {
             let error = error as NSError
-            #expect(error.domain == "com.zfdang.remote-buddy.audio-exception")
+            #expect(error.domain == "cc.andste.remote-buddy.audio-exception")
             #expect(error.code == 1)
             #expect(error.localizedDescription.contains("Simulated start ObjC exception"))
         }
@@ -40,7 +40,7 @@ struct AudioEngineExceptionTests {
             Issue.record("Expected C++ exception error")
         } catch {
             let error = error as NSError
-            #expect(error.domain == "com.zfdang.remote-buddy.audio-exception")
+            #expect(error.domain == "cc.andste.remote-buddy.audio-exception")
             #expect(error.code == 2)
             #expect(error.localizedDescription.contains("Simulated start C++ exception"))
         }

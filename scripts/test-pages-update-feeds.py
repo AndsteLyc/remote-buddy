@@ -484,7 +484,7 @@ shutil.copy2(pathlib.Path(os.environ['FIXTURE_LIVE'])/filename,args[args.index('
         driver_dir = pkg_root / 'Library' / 'Audio' / 'Plug-Ins' / 'HAL' / 'RemoteBuddyMic.driver' / 'Contents'
         driver_dir.mkdir(parents=True)
         driver_plist = {
-            "CFBundleIdentifier": "com.zfdang.remote-buddy.mic",
+            "CFBundleIdentifier": "cc.andste.remote-buddy.mic",
             "CFBundlePackageType": "BNDL",
             "CFBundleVersion": "3",
             "CFBundleShortVersionString": "0.1.2",
@@ -496,7 +496,7 @@ shutil.copy2(pathlib.Path(os.environ['FIXTURE_LIVE'])/filename,args[args.index('
         app_dir = pkg_root / 'Applications' / 'Remote Buddy.app' / 'Contents'
         app_dir.mkdir(parents=True)
         plist_data = {
-            "CFBundleIdentifier": "com.zfdang.remote-buddy",
+            "CFBundleIdentifier": "cc.andste.remote-buddy",
             "CFBundlePackageType": "APPL",
             "CFBundleVersion": "1043",
             "CFBundleShortVersionString": "26.11.08",
@@ -506,7 +506,7 @@ shutil.copy2(pathlib.Path(os.environ['FIXTURE_LIVE'])/filename,args[args.index('
 
         pkg_path = self.root / 'test_app.pkg'
         subprocess.run(
-            ['pkgbuild', '--identifier', 'com.zfdang.remote-buddy.installer', '--root', str(pkg_root), str(pkg_path)],
+            ['pkgbuild', '--identifier', 'cc.andste.remote-buddy.installer', '--root', str(pkg_root), str(pkg_path)],
             check=True,
             capture_output=True
         )

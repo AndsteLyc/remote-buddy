@@ -35,7 +35,7 @@ with open(path, 'wb') as f:
     plistlib.dump(components, f)
 PY
 pkgbuild --root "$work/payload" --component-plist "$work/components.plist" \
-    --identifier com.zfdang.remote-buddy.installer --version "$RELEASE_PACKAGE_VERSION" \
+    --identifier cc.andste.remote-buddy.installer --version "$RELEASE_PACKAGE_VERSION" \
     --scripts "$work/scripts" --install-location / \
     "$work/component.pkg"
 "$root/scripts/build-installer-product.sh" "$work/component.pkg" \

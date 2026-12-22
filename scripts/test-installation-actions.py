@@ -25,36 +25,36 @@ class InstallationActionsTests(unittest.TestCase):
                                'test', str(self.library), str(path), identity], capture_output=True)
 
     def test_product_bundle_is_removed_and_repeat_is_safe(self):
-        bundle = self.bundle(self.root / 'app.app', 'com.zfdang.remote-buddy')
-        self.assertEqual(self.remove(bundle, 'com.zfdang.remote-buddy').returncode, 0)
+        bundle = self.bundle(self.root / 'app.app', 'cc.andste.remote-buddy')
+        self.assertEqual(self.remove(bundle, 'cc.andste.remote-buddy').returncode, 0)
         self.assertFalse(bundle.exists())
-        self.assertEqual(self.remove(bundle, 'com.zfdang.remote-buddy').returncode, 0)
+        self.assertEqual(self.remove(bundle, 'cc.andste.remote-buddy').returncode, 0)
 
     def test_foreign_bundle_and_symlink_are_refused(self):
         bundle = self.bundle(self.root / 'foreign.driver', 'com.example.other')
-        self.assertNotEqual(self.remove(bundle, 'com.zfdang.remote-buddy.mic').returncode, 0)
+        self.assertNotEqual(self.remove(bundle, 'cc.andste.remote-buddy.mic').returncode, 0)
         self.assertTrue(bundle.exists())
-        owned = self.bundle(self.root / 'owned.driver', 'com.zfdang.remote-buddy.mic')
+        owned = self.bundle(self.root / 'owned.driver', 'cc.andste.remote-buddy.mic')
         link = self.root / 'link.driver'; link.symlink_to(owned, target_is_directory=True)
-        self.assertNotEqual(self.remove(link, 'com.zfdang.remote-buddy.mic').returncode, 0)
+        self.assertNotEqual(self.remove(link, 'cc.andste.remote-buddy.mic').returncode, 0)
         self.assertTrue(owned.exists())
 
         symlink_contents = self.root / 'symlink-contents.app'
         symlink_contents.mkdir()
         (symlink_contents / 'Contents').symlink_to(owned / 'Contents', target_is_directory=True)
-        self.assertNotEqual(self.remove(symlink_contents, 'com.zfdang.remote-buddy.mic').returncode, 0)
+        self.assertNotEqual(self.remove(symlink_contents, 'cc.andste.remote-buddy.mic').returncode, 0)
         self.assertTrue(owned.exists())
 
         symlink_plist = self.root / 'symlink-plist.app'
         (symlink_plist / 'Contents').mkdir(parents=True)
         (symlink_plist / 'Contents/Info.plist').symlink_to(owned / 'Contents/Info.plist')
-        self.assertNotEqual(self.remove(symlink_plist, 'com.zfdang.remote-buddy.mic').returncode, 0)
+        self.assertNotEqual(self.remove(symlink_plist, 'cc.andste.remote-buddy.mic').returncode, 0)
         self.assertTrue(owned.exists())
 
     def test_installation_preserves_current_driver_and_other_bundles(self):
         hal = self.root / 'Library/Audio/Plug-Ins/HAL'
         other = self.bundle(hal / 'OtherMicrophone.driver', 'com.example.microphone')
-        new = self.bundle(hal / 'RemoteBuddyMic.driver', 'com.zfdang.remote-buddy.mic')
+        new = self.bundle(hal / 'RemoteBuddyMic.driver', 'cc.andste.remote-buddy.mic')
         staging = self.root / 'package-scripts'; staging.mkdir()
         for source in [self.library, SCRIPTS / 'driver-package/preinstall']:
             shutil.copy2(source, staging / source.name)
@@ -77,7 +77,7 @@ class InstallationActionsTests(unittest.TestCase):
                                     capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             # Permitting repair must not weaken removal validation.
-            self.assertNotEqual(self.remove(driver, 'com.zfdang.remote-buddy.mic').returncode, 0)
+            self.assertNotEqual(self.remove(driver, 'cc.andste.remote-buddy.mic').returncode, 0)
             link = volume / 'Applications/Remote Buddy.app'
             link.parent.mkdir()
             link.symlink_to(driver, target_is_directory=True)
@@ -96,7 +96,7 @@ class InstallationActionsTests(unittest.TestCase):
     def test_user_uninstaller_only_executes_an_intact_signed_app(self):
         staging = self.root / 'uninstall'; staging.mkdir()
         shutil.copy2(self.library, staging / self.library.name)
-        app = self.bundle(self.root / 'Remote Buddy.app', 'com.zfdang.remote-buddy')
+        app = self.bundle(self.root / 'Remote Buddy.app', 'cc.andste.remote-buddy')
         info = app / 'Contents/Info.plist'
         metadata = plistlib.loads(info.read_bytes())
         metadata.update(CFBundleExecutable='RemoteBuddy', CFBundlePackageType='APPL',
@@ -138,7 +138,7 @@ class InstallationActionsTests(unittest.TestCase):
         self.assertNotIn(b'login-item removal failed', result.stderr)
         # Exercise the matching branch with a verifier stand-in checking the exact pin.
         verifier = staging / 'verify'
-        verifier.write_text('#!/bin/bash\n[[ "$4" == \'-R=identifier "com.zfdang.remote-buddy" and certificate leaf = H"' +
+        verifier.write_text('#!/bin/bash\n[[ "$4" == \'-R=identifier "cc.andste.remote-buddy" and certificate leaf = H"' +
                             'a' * 40 + '"\' ]]\n')
         verifier.chmod(0o755)
         script.write_text(pinned.replace('/usr/bin/codesign', str(verifier)))
@@ -187,10 +187,10 @@ class InstallationActionsTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
 
     def test_cleanup_only_removes_this_products_personal_data(self):
-        for relative in ['Preferences/com.zfdang.remote-buddy.plist',
+        for relative in ['Preferences/cc.andste.remote-buddy.plist',
                          'Application Support/RemoteBuddy', 'Logs/RemoteBuddy',
-                         'Caches/com.zfdang.remote-buddy',
-                         'Saved Application State/com.zfdang.remote-buddy.savedState',
+                         'Caches/cc.andste.remote-buddy',
+                         'Saved Application State/cc.andste.remote-buddy.savedState',
                          'Preferences/com.zfdang.voice-input-buddy.plist',
                          'Application Support/VoiceInputBuddy', 'Logs/VoiceInputBuddy',
                          'Caches/com.zfdang.voice-input-buddy',
@@ -203,7 +203,7 @@ class InstallationActionsTests(unittest.TestCase):
         self.assertTrue(other.exists())
         self.assertTrue((self.root / 'Library/Logs/VoiceInputBuddy').exists())
         self.assertFalse((self.root / 'Library/Logs/RemoteBuddy').exists())
-        self.assertFalse((self.root / 'Library/Preferences/com.zfdang.remote-buddy.plist').exists())
+        self.assertFalse((self.root / 'Library/Preferences/cc.andste.remote-buddy.plist').exists())
 
     def test_preinstall_refuses_foreign_app_or_driver_before_overwriting(self):
         staging = self.root / 'package-scripts'; staging.mkdir()
@@ -213,9 +213,9 @@ class InstallationActionsTests(unittest.TestCase):
             with self.subTest(foreign_app=foreign_app):
                 volume = self.root / str(foreign_app)
                 app = self.bundle(volume / 'Applications/Remote Buddy.app',
-                                  'com.example.foreign' if foreign_app else 'com.zfdang.remote-buddy')
+                                  'com.example.foreign' if foreign_app else 'cc.andste.remote-buddy')
                 driver = self.bundle(volume / 'Library/Audio/Plug-Ins/HAL/RemoteBuddyMic.driver',
-                                     'com.zfdang.remote-buddy.mic' if foreign_app else 'com.example.foreign')
+                                     'cc.andste.remote-buddy.mic' if foreign_app else 'com.example.foreign')
                 result = subprocess.run(['bash', str(staging / 'preinstall'), 'package.pkg', '/', str(volume)],
                                         capture_output=True)
                 self.assertNotEqual(result.returncode, 0)
@@ -225,8 +225,8 @@ class InstallationActionsTests(unittest.TestCase):
     def test_uninstaller_ignores_other_generation_and_rejects_foreign_current_bundle(self):
         staging = self.root / 'both'; staging.mkdir()
         shutil.copy2(self.library, staging / self.library.name)
-        paths = [('/Applications/Remote Buddy.app', 'new.app', 'com.zfdang.remote-buddy'),
-                 ('/Library/Audio/Plug-Ins/HAL/RemoteBuddyMic.driver', 'new.driver', 'com.zfdang.remote-buddy.mic'),
+        paths = [('/Applications/Remote Buddy.app', 'new.app', 'cc.andste.remote-buddy'),
+                 ('/Library/Audio/Plug-Ins/HAL/RemoteBuddyMic.driver', 'new.driver', 'cc.andste.remote-buddy.mic'),
                  ('/Applications/Voice Input Buddy.app', 'old.app', 'com.zfdang.voice-input-buddy'),
                  ('/Library/Audio/Plug-Ins/HAL/VoiceInputBuddyMic.driver', 'old.driver', 'com.zfdang.voice-input-buddy.mic')]
         source = (SCRIPTS / 'uninstaller/uninstall-system.sh').read_text()
@@ -244,15 +244,15 @@ class InstallationActionsTests(unittest.TestCase):
         info.write_bytes(plistlib.dumps({'CFBundleIdentifier': 'com.example.foreign'}))
         self.assertNotEqual(subprocess.run(['bash', str(script)], capture_output=True).returncode, 0)
         self.assertTrue(all((self.root / name).exists() for _, name, _ in paths))
-        info.write_bytes(plistlib.dumps({'CFBundleIdentifier': 'com.zfdang.remote-buddy'}))
+        info.write_bytes(plistlib.dumps({'CFBundleIdentifier': 'cc.andste.remote-buddy'}))
         result = subprocess.run(['bash', str(script)], capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(all(not (self.root / name).exists() for _, name, _ in paths[:2]))
         self.assertTrue(all((self.root / name).exists() for _, name, _ in paths[2:]))
 
     def test_removed_driver_reports_restart_without_failing_when_daemon_already_exited(self):
-        app = self.bundle(self.root / 'test.app', 'com.zfdang.remote-buddy')
-        driver = self.bundle(self.root / 'test.driver', 'com.zfdang.remote-buddy.mic')
+        app = self.bundle(self.root / 'test.app', 'cc.andste.remote-buddy')
+        driver = self.bundle(self.root / 'test.driver', 'cc.andste.remote-buddy.mic')
         staging = self.root / 'uninstall'; staging.mkdir()
         shutil.copy2(self.library, staging / self.library.name)
         source = (SCRIPTS / 'uninstaller/uninstall-system.sh').read_text().replace(
@@ -292,7 +292,7 @@ class DriverRestartTests(unittest.TestCase):
             (bundle / 'Contents/Resources').mkdir()
             (bundle / 'Contents/Resources/config.txt').write_text('original resource')
             (bundle / 'Contents/Info.plist').write_bytes(plistlib.dumps({
-                'CFBundleIdentifier': 'com.zfdang.remote-buddy.mic',
+                'CFBundleIdentifier': 'cc.andste.remote-buddy.mic',
                 'CFBundleExecutable': 'Microphone',
                 'CFBundlePackageType': 'BNDL',
                 'CFBundleVersion': '3',

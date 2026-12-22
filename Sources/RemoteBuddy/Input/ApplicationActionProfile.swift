@@ -95,7 +95,7 @@ enum PresetApplication: String, CaseIterable, Identifiable, Sendable {
             return definition.launchBundleIdentifiers[0]
         }
         switch self {
-        case .remoteBuddy: return "com.zfdang.remote-buddy"
+        case .remoteBuddy: return "cc.andste.remote-buddy"
         case .codex: return "com.openai.codex"
         case .cursor: return "com.todesktop.230313mzl4w4u92"
         case .vsCode: return "com.microsoft.VSCode"

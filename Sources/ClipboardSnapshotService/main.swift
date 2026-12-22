@@ -48,7 +48,7 @@ private final class SnapshotListener: NSObject, NSXPCListenerDelegate {
 }
 
 let appURL = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-guard Bundle(url: appURL)?.bundleIdentifier == "com.zfdang.remote-buddy",
+guard Bundle(url: appURL)?.bundleIdentifier == "cc.andste.remote-buddy",
       let requirement = ClipboardSnapshot.peerRequirement(at: appURL)
 else { exit(EXIT_FAILURE) }
 

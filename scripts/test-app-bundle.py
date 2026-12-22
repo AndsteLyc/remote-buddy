@@ -105,7 +105,7 @@ class AppBundleTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         service = self.app / 'Contents/XPCServices/ClipboardSnapshotService.xpc/Contents'
         config = plistlib.loads((service / 'Info.plist').read_bytes())
-        self.assertEqual(config['CFBundleIdentifier'], 'com.zfdang.remote-buddy.clipboard-snapshot')
+        self.assertEqual(config['CFBundleIdentifier'], 'cc.andste.remote-buddy.clipboard-snapshot')
         self.assertEqual(config['XPCService']['ServiceType'], 'Application')
         self.assertTrue((service / 'MacOS' / config['CFBundleExecutable']).is_file())
 

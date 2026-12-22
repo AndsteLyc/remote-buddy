@@ -30,7 +30,7 @@ driver="$staging/RemoteBuddyMic.driver"
 mkdir -p "$driver/Contents/MacOS" "$driver/Contents/Resources"
 xcrun clang -arch "$BUILD_ARCH" -mmacosx-version-min=14.0 -bundle -O2 -Werror=format-extra-args \
     -framework CoreFoundation -framework CoreAudio -framework Accelerate \
-    '-DkDriver_Name="BuddyMic2ch"' '-DkPlugIn_BundleID="com.zfdang.remote-buddy.mic"' \
+    '-DkDriver_Name="BuddyMic2ch"' '-DkPlugIn_BundleID="cc.andste.remote-buddy.mic"' \
     '-DkDevice_Name="Remote Buddy Mic"' '-DkDevice2_Name="Remote Buddy Mic Output"' \
     -DkDevice_HasInput=true -DkDevice_HasOutput=false \
     -DkDevice2_HasInput=false -DkDevice2_HasOutput=true -DkDevice2_IsHidden=true \
@@ -38,7 +38,7 @@ xcrun clang -arch "$BUILD_ARCH" -mmacosx-version-min=14.0 -bundle -O2 -Werror=fo
     "$source/BlackHole/BlackHole.c" -o "$driver/Contents/MacOS/RemoteBuddyMic"
 cp "$source/BlackHole/BlackHole.plist" "$driver/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Set :CFBundleExecutable RemoteBuddyMic' "$driver/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier com.zfdang.remote-buddy.mic' "$driver/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier cc.andste.remote-buddy.mic' "$driver/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Set :CFBundleName Remote Buddy Virtual Microphone' "$driver/Contents/Info.plist"
 # HAL driver versions evolve independently of the dated app release.
 # Installer refresh decisions compare driver content fingerprints, not these fields.
@@ -65,7 +65,7 @@ Modification Notice (GNU General Public License v3.0, Section 5(a)):
 This HAL audio driver is a modified version of Existential Audio BlackHole v0.7.3
 (upstream revision fd80bb03a7e64de91f95698acff67168d28ab195), patched with
 third_party/blackhole/device-usb.patch and compiled with Remote Buddy's bundle
-identifier (com.zfdang.remote-buddy.mic), fixed UID (BuddyMic2ch_UID), and product
+identifier (cc.andste.remote-buddy.mic), fixed UID (BuddyMic2ch_UID), and product
 branding.
 
 License: GNU General Public License v3.0 only (GPL-3.0-only).

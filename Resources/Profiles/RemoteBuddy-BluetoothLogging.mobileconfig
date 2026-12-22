@@ -10,7 +10,7 @@
 			<key>PayloadEnabled</key>
 			<true/>
 			<key>PayloadIdentifier</key>
-			<string>com.zfdang.remote-buddy.g9n9n-bluetooth-logging.logging</string>
+			<string>cc.andste.remote-buddy.g9n9n-bluetooth-logging.logging</string>
 			<key>PayloadType</key>
 			<string>com.apple.system.logging</string>
 			<key>PayloadUUID</key>
@@ -40,7 +40,7 @@
 	<key>PayloadDisplayName</key>
 	<string>Remote Buddy — Bluetooth Logging</string>
 	<key>PayloadIdentifier</key>
-	<string>com.zfdang.remote-buddy.g9n9n-bluetooth-logging</string>
+	<string>cc.andste.remote-buddy.g9n9n-bluetooth-logging</string>
 	<key>PayloadOrganization</key>
 	<string>Remote Buddy</string>
 	<key>PayloadRemovalDisallowed</key>

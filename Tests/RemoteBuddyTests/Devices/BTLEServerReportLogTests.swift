@@ -291,7 +291,7 @@ struct BTLEServerReportLogTests {
             <array>
                 <dict>
                     <key>ProfileIdentifier</key>
-                    <string>com.zfdang.remote-buddy.g9n9n-bluetooth-logging</string>
+                    <string>cc.andste.remote-buddy.g9n9n-bluetooth-logging</string>
                     <key>ProfileItems</key>
                     <array>
                         <dict>
@@ -631,7 +631,7 @@ struct BTLEServerReportLogTests {
                         <array>
                             <dict>
                                 <key>spconfigprofile_profile_identifier</key>
-                                <string>com.zfdang.remote-buddy.g9n9n-bluetooth-logging</string>
+                                <string>cc.andste.remote-buddy.g9n9n-bluetooth-logging</string>
                                 <key>_items</key>
                                 <array>
                                     <dict>

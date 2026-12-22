@@ -218,7 +218,7 @@ class ReleaseSigningTests(unittest.TestCase):
     def test_verification_accepts_fixed_identity_and_rejects_content_hash_identity(self):
         identity = 'ABCDEF0123456789ABCDEF0123456789ABCDEF01'
         normalized_identity = identity.lower()
-        identifier = 'com.zfdang.remote-buddy'
+        identifier = 'cc.andste.remote-buddy'
         with mock.patch.object(verification.signing, 'fingerprint', return_value=identity), \
                 mock.patch.object(verification.signing, 'run') as verify_command:
             for label in [identifier, '"' + identifier + '"']:

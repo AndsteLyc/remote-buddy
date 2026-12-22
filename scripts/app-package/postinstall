@@ -4,7 +4,7 @@ source "$(dirname "$0")/installation-common.sh"
 
 app='/Applications/Remote Buddy.app'
 if [[ "${3:-/}" == / ]]; then
-    buddy_check_bundle "$app" com.zfdang.remote-buddy
+    buddy_check_bundle "$app" cc.andste.remote-buddy
 fi
 
 # Keep driver fingerprinting and conditional Core Audio restart in one place.
@@ -13,7 +13,7 @@ fi
 # Clear download quarantine and lock down privileged files while root still owns the bundle.
 # HAL drivers remain system-owned; an offline volume or login window has no local desktop owner.
 if [[ "${3:-/}" == / ]]; then
-    buddy_check_bundle "$app" com.zfdang.remote-buddy
+    buddy_check_bundle "$app" cc.andste.remote-buddy
     if [[ -d "$app" ]]; then
         # Act on symlinks themselves so recursion cannot change files outside this App.
         if /usr/bin/xattr -dr -s com.apple.quarantine "$app"; then

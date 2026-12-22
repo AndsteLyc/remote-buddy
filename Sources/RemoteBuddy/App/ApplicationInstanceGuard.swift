@@ -75,7 +75,7 @@ final class ApplicationInstanceLock {
 }
 
 enum ApplicationInstanceGuard {
-    static let fallbackBundleIdentifier = "com.zfdang.remote-buddy"
+    static let fallbackBundleIdentifier = "cc.andste.remote-buddy"
 
     static func existingApplication(
         bundleIdentifier: String,

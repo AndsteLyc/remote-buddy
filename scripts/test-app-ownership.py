@@ -21,7 +21,7 @@ class AppOwnershipTests(unittest.TestCase):
         self.app.mkdir(parents=True)
         (self.app / 'Contents').mkdir()
         (self.app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
-            'CFBundleIdentifier': 'com.zfdang.remote-buddy',
+            'CFBundleIdentifier': 'cc.andste.remote-buddy',
             'CFBundleExecutable': 'RemoteBuddy',
         }))
         self.version = self.app / 'Contents/Frameworks/Sparkle.framework/Versions/B'

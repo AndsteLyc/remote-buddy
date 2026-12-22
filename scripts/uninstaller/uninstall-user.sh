@@ -23,7 +23,7 @@ prepare)
         echo 'Quit the app before uninstalling.' >&2; exit 1
     fi
     app='/Applications/Remote Buddy.app'
-    identifier=com.zfdang.remote-buddy
+    identifier=cc.andste.remote-buddy
     if [[ -d "$app" ]]; then
         source "$(dirname "$0")/installation-common.sh"
         buddy_check_bundle "$app" "$identifier"
@@ -43,7 +43,7 @@ prepare)
     fi
     ;;
 cleanup)
-    /usr/bin/defaults delete com.zfdang.remote-buddy >/dev/null 2>&1 || true
+    /usr/bin/defaults delete cc.andste.remote-buddy >/dev/null 2>&1 || true
     source "$(dirname "$0")/installation-common.sh"
     buddy_cleanup_user_data "$HOME"
     ;;

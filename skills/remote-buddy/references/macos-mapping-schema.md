@@ -1,12 +1,12 @@
 # macOS 存储结构与合法取值
 
-本文件仅适用于 macOS 版 Remote Buddy（配置域：`com.zfdang.remote-buddy`）。
+本文件仅适用于 macOS 版 Remote Buddy（配置域：`cc.andste.remote-buddy`）。
 
 ## 一、先识别用户当前连接的遥控器（不要猜型号）
 
 ```bash
-defaults read com.zfdang.remote-buddy selectedRemoteProfileID
-defaults export com.zfdang.remote-buddy - | \
+defaults read cc.andste.remote-buddy selectedRemoteProfileID
+defaults export cc.andste.remote-buddy - | \
   plutil -extract remoteDeviceProfiles raw -o - - | base64 -D
 ```
 
@@ -33,8 +33,8 @@ defaults export com.zfdang.remote-buddy - | \
 
 1. **备份原配置**（通过 `defaults export` 读取 `cfprefsd` 当前生效状态）：
    ```bash
-   defaults export com.zfdang.remote-buddy \
-     ~/Library/Preferences/com.zfdang.remote-buddy.plist.bak.$(date +%Y%m%d-%H%M%S)
+   defaults export cc.andste.remote-buddy \
+     ~/Library/Preferences/cc.andste.remote-buddy.plist.bak.$(date +%Y%m%d-%H%M%S)
    ```
 2. **先退出 Remote Buddy**（避免内存中的 `AppSettings` 或 `cfprefsd` 覆盖修改）：
    ```bash
@@ -43,7 +43,7 @@ defaults export com.zfdang.remote-buddy - | \
    ```
 3. **读出完整数组并做最小局部修改**：
    ```bash
-   defaults export com.zfdang.remote-buddy - | \
+   defaults export cc.andste.remote-buddy - | \
      plutil -extract remoteDeviceProfiles raw -o - - | base64 -D > /tmp/rb_profiles_before.json
    ```
    - 以 `/tmp/rb_profiles_before.json` 的**完整数组**作为修改基线 `$JSON`。
@@ -52,18 +52,18 @@ defaults export com.zfdang.remote-buddy - | \
 4. **编码并写回完整数组**（JSON 需编码为 UTF-8 hex，**不是** base64）：
    ```bash
    HEX=$(printf '%s' "$JSON" | xxd -p | tr -d '\n')
-   defaults write com.zfdang.remote-buddy remoteDeviceProfiles -data "$HEX"
+   defaults write cc.andste.remote-buddy remoteDeviceProfiles -data "$HEX"
    ```
 5. **重启、读回对比差异并校验日志**：
    ```bash
    open -a "Remote Buddy"
    sleep 2
-   defaults export com.zfdang.remote-buddy - | \
+   defaults export cc.andste.remote-buddy - | \
      plutil -extract remoteDeviceProfiles raw -o - - | base64 -D > /tmp/rb_profiles_after.json
    diff -u <(jq -S . /tmp/rb_profiles_before.json) <(jq -S . /tmp/rb_profiles_after.json)
    grep -n "SETTINGS decode_failed" ~/Library/Logs/RemoteBuddy/*.log 2>/dev/null | tail -n 5
    ```
-   确认 `diff` 中只有预期变更且其它遥控器与无关字段完整保留。若日志出现 `SETTINGS decode_failed` 或非预期变更，先退出 Remote Buddy，再执行 `defaults import com.zfdang.remote-buddy <备份文件>` 恢复（不要直接 `cp` 覆盖 plist 文件，以免被 `cfprefsd` 内存缓存覆写）并修正 JSON。
+   确认 `diff` 中只有预期变更且其它遥控器与无关字段完整保留。若日志出现 `SETTINGS decode_failed` 或非预期变更，先退出 Remote Buddy，再执行 `defaults import cc.andste.remote-buddy <备份文件>` 恢复（不要直接 `cp` 覆盖 plist 文件，以免被 `cfprefsd` 内存缓存覆写）并修正 JSON。
 
 ## 三、查询目标应用的 Bundle ID（配置分应用覆盖用）
 
